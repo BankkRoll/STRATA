@@ -6,6 +6,19 @@ All notable changes to Strata are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Security
+
+- Updated bundled components to clear every open security advisory, including the zip,
+  rustls, cookie, glib, undici, zod, cross-spawn and minimatch advisories.
+
+### Changed
+
+- Updated Tauri to 2.13, including the Windows webview, tray and menu libraries.
+- The installer follows the Tauri 2.13 installer logic. WebView2 install errors
+  now report their exit code, and the uninstaller accepts `/DELETEAPPDATA`.
+
 ## [0.1.0] - 2026-10-09
 
 ### Added

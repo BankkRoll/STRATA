@@ -12,9 +12,9 @@ strata-core = { path = "../strata-core" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-# Must match the windows-core that windows 0.62 depends on; the
+# Must match the windows-core that windows 0.101 depends on; the
 # #[implement] macro expands to paths in this crate.
-windows-core = "0.62.2"
+windows-core = "0.101"
 windows = { workspace = true, features = [
     "Wdk_Foundation",
     "Wdk_Storage_FileSystem",

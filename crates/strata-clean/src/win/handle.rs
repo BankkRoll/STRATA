@@ -320,7 +320,9 @@ pub(crate) fn delete_by_handle(h: &OwnedHandle) -> io::Result<()> {
 }
 
 fn legacy_dispose(h: &OwnedHandle) -> io::Result<()> {
-    let info = FILE_DISPOSITION_INFO { DeleteFile: true };
+    let info = FILE_DISPOSITION_INFO {
+        DeleteFile: true.into(),
+    };
     // SAFETY: `info` is valid for its size for the duration of the call.
     unsafe {
         SetFileInformationByHandle(
@@ -395,5 +397,29 @@ pub(crate) fn long_path_name(path: &[u16]) -> io::Result<Vec<u16>> {
             return Ok(buf);
         }
         buf.resize(n + 1, 0);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::windows::ffi::OsStrExt;
+    use windows::Win32::Storage::FileSystem::DELETE;
+
+    // NTFS always takes the FileDispositionInfoEx path, so the classic fallback
+    // used on FAT/exFAT and older builds is only reachable by calling it directly.
+    #[test]
+    fn legacy_dispose_deletes_on_close() {
+        let dir = std::env::temp_dir().join(format!("strata-clean-legacy-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("legacy.txt");
+        std::fs::write(&f, b"x").unwrap();
+        let w: Vec<u16> = f.as_os_str().encode_wide().chain([0]).collect();
+        let h = open(&w, DELETE.0, FILE_SHARE_MODE(0), Follow::NoFollow).unwrap();
+        legacy_dispose(&h).unwrap();
+        assert!(f.exists(), "classic disposition deletes on last close");
+        drop(h);
+        assert!(!f.exists());
+        std::fs::remove_dir(&dir).unwrap();
     }
 }

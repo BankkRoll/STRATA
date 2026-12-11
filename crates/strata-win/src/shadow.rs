@@ -195,14 +195,14 @@ fn get(obj: &IWbemClassObject, name: &str) -> Result<VARIANT> {
 
 fn get_string(obj: &IWbemClassObject, name: &str) -> Result<Option<String>> {
     let v = get(obj, name)?;
-    Ok(BSTR::try_from(&v).ok().map(|b| b.to_string()))
+    Ok(BSTR::try_from(&v).ok().map(|b| b.display().to_string()))
 }
 
 /// WMI returns `uint64` properties as decimal strings (VT_BSTR).
 fn get_u64(obj: &IWbemClassObject, name: &str) -> Result<Option<u64>> {
     let v = get(obj, name)?;
     if let Ok(b) = BSTR::try_from(&v) {
-        return Ok(b.to_string().trim().parse().ok());
+        return Ok(b.display().to_string().trim().parse().ok());
     }
     Ok(u64::try_from(&v).ok())
 }

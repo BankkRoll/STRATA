@@ -358,13 +358,13 @@ mod tests {
 
     #[test]
     fn journal_errors_are_typed() {
-        let e = windows::core::Error::from_hresult(windows::core::HRESULT::from_win32(1181));
+        let e = windows::core::Error::from_hresult(windows::core::WIN32_ERROR(1181).to_hresult());
         assert_eq!(win_error("x", &e).code, ErrorCode::JournalWrapped);
-        let e = windows::core::Error::from_hresult(windows::core::HRESULT::from_win32(1179));
+        let e = windows::core::Error::from_hresult(windows::core::WIN32_ERROR(1179).to_hresult());
         assert_eq!(win_error("x", &e).code, ErrorCode::JournalNotActive);
-        let e = windows::core::Error::from_hresult(windows::core::HRESULT::from_win32(1178));
+        let e = windows::core::Error::from_hresult(windows::core::WIN32_ERROR(1178).to_hresult());
         assert_eq!(win_error("x", &e).code, ErrorCode::JournalChanged);
-        let e = windows::core::Error::from_hresult(windows::core::HRESULT::from_win32(5));
+        let e = windows::core::Error::from_hresult(windows::core::WIN32_ERROR(5).to_hresult());
         assert_eq!(win_error("x", &e).code, ErrorCode::AccessDenied);
     }
 

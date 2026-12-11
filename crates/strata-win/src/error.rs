@@ -2,7 +2,6 @@
 
 use serde::{Deserialize, Serialize};
 use windows::Win32::Foundation::WIN32_ERROR;
-use windows::core::HRESULT;
 
 /// A failed Win32 or COM call, with the operation that failed.
 ///
@@ -48,7 +47,7 @@ impl WinError {
     /// Builds an error from a raw Win32 error code.
     #[must_use]
     pub fn from_win32(op: impl Into<String>, code: u32) -> Self {
-        let hr = HRESULT::from_win32(code);
+        let hr = WIN32_ERROR(code).to_hresult();
         Self {
             op: op.into(),
             hresult: hr.0 as u32,
@@ -118,7 +117,7 @@ mod tests {
     fn non_win32_hresult_has_no_win32_code() {
         let e = WinError::new(
             "x",
-            &windows::core::Error::from_hresult(HRESULT(0x8031_0000_u32 as i32)),
+            &windows::core::Error::from_hresult(windows::core::HRESULT(0x8031_0000_u32 as i32)),
         );
         assert_eq!(e.win32_code(), None);
     }

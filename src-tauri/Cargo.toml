@@ -38,7 +38,7 @@ strata-live = { path = "../crates/strata-live" }
 # NOTE: the scanners, the cleaner, the helper client and the Win32 layer only
 # build on Windows, which is the only platform Strata ships for.
 [target.'cfg(windows)'.dependencies]
-windows-version = "0.1.7"
+windows-version = "0.101.0"
 strata-clean = { path = "../crates/strata-clean" }
 strata-dupes = { path = "../crates/strata-dupes" }
 strata-helper = { path = "../crates/strata-helper" }

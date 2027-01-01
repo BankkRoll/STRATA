@@ -12,6 +12,10 @@ if (typeof window !== "undefined") {
     cleanup();
   });
 
+  // NOTE: jsdom answers media queries for a fixed 1024px viewport, which puts the
+  // shell in its narrow layout. Tests that need a media query stub matchMedia.
+  Reflect.deleteProperty(window, "matchMedia");
+
   const rect = (): DOMRect => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600, toJSON: () => ({}) });
   Element.prototype.getBoundingClientRect = rect;
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get: () => 600 });

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import { TimeChart, Sparkline } from "../components/charts";
-import { FeaturesContext, type FeatureServices } from "../features";
+import { FeaturesContext } from "../features";
 import type { CleanupProgress, ExecutionReport, ItemVerdict } from "../lib/cleanup";
 import type { EntryDetail } from "../lib/detail";
 import type { SnapshotDiff, SnapshotInfo } from "../lib/history";
@@ -24,7 +24,7 @@ const GIB = 1024 ** 3;
 
 function setup(caps: string[], overrides: FeatureOverrides, ui: ReactNode, services: Services = testServices()) {
   const s: Services = { ...services, capabilities: () => new Set(caps) };
-  const f: FeatureServices = fakeFeatures(overrides);
+  const f = fakeFeatures(overrides);
   render(
     <ServicesContext value={s}>
       <FeaturesContext value={f}>{ui}</FeaturesContext>

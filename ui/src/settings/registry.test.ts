@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { validateSettings, type Settings } from "../lib/settings";
+import { validateSettings } from "../lib/settings";
 import { defaultSettings } from "../test/features";
 import {
   SETTINGS,
@@ -113,7 +113,7 @@ describe("settings registry", () => {
 });
 
 describe("settings search", () => {
-  const s: Settings = withSetting(defaultSettings(), "live.update_tick_ms", 500);
+  const s = withSetting(defaultSettings(), "live.update_tick_ms", 500);
 
   it("matches titles, descriptions, keys, categories and keywords", () => {
     const keys = (text: string) => SETTINGS.filter((d) => matchesQuery(d, parseQuery(text), s)).map((d) => d.key);
